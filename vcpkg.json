@@ -1,0 +1,12 @@
+{
+  "name": "busq",
+  "version": "0.1.0",
+  "description": "Config-driven communication service for lab hardware",
+  "builtin-baseline": "ed403b337098c6dab8fbdf4dfdba9ec89612eb27",
+  "dependencies": [
+    "cli11",
+    "doctest",
+    "nlohmann-json",
+    "yaml-cpp"
+  ]
+}

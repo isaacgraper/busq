@@ -1,0 +1,21 @@
+# Build output
+build/
+out/
+vcpkg_installed/
+
+# Visual Studio
+.vs/
+*.sln
+*.vcxproj*
+*.user
+
+# CMake user overrides
+CMakeUserPresets.json
+
+# Local bench configuration
+config/*.local.yaml
+busq.local.yaml
+
+# Logs and dumps
+*.log
+*.trace
