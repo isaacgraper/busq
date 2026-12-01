@@ -1,0 +1,49 @@
+version: 1
+name: bench
+
+# Hardware-free profile. `busq call` answers from the `fake` block below, so the
+# whole toolchain can be exercised before a serial port or board exists.
+transport:
+  type: fake
+  timeout: 200ms
+  retries: 1
+  framing:
+    header: [0xAA, 0x55]
+    version: 1
+    crc: crc16-modbus
+    crc_endian: little
+  fake:
+    responses:
+      ping:
+        fields:
+          result: 0
+          uptime_ms: 1234
+      get_status_data:
+        fields:
+          result: 0
+          mode: 3
+          status: 4660
+
+commands:
+  ping:
+    description: Check that the device is alive.
+    request:
+      cmd: 0x00
+    response:
+      cmd: 0x80
+      fields:
+        - { name: result, type: u8, description: 0 means ok }
+        - { name: uptime_ms, type: u32, endian: little, description: Milliseconds since boot }
+
+  get_status_data:
+    description: Read the device status block.
+    request:
+      cmd: 0x01
+      fields:
+        - { name: target, type: u8, default: 1, min: 1, max: 247 }
+    response:
+      cmd: 0x81
+      fields:
+        - { name: result, type: u8, match: 0, description: 0 means ok }
+        - { name: mode, type: u8 }
+        - { name: status, type: u16, endian: big }
