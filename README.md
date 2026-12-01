@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/busq-banner.jpg" alt="busq" width="360">
+  <img src="public/busq-banner.jpg" alt="busq" width="720">
 </p>
 
 <p align="center">Config-driven communication service for lab hardware.</p>
