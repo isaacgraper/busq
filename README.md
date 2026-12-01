@@ -2,8 +2,6 @@
   <img src="public/busq-banner.jpg" alt="busq" width="360">
 </p>
 
-<h1 align="center">busq</h1>
-
 <p align="center">Config-driven communication service for lab hardware.</p>
 
 Describe the wire, the frame, and the commands in YAML. busq builds the
@@ -34,15 +32,9 @@ busq call ping --hex -c config/bench.yaml
 
 ## Documentation
 
-- [Configuration](docs/configuration.md) — profiles, transports, framing, fields, and fake responses.
-- [Protocol 101](docs/protocol-101.md) — buses, UART, checksums, and designing a board protocol.
-- [Building](docs/building.md) — toolchain setup and platform notes.
-- [Example profile](config/bench.yaml)
-
-## Status
-
-Phase 1 ships YAML profiles, the binary codec, the fake transport, the CLI, and
-the test suite. Serial, TCP, `busq sim`, and the SignalR/NTL profile are next.
+[Configuration](docs/configuration.md) - profiles, transports, framing, fields, and fake responses.
+[Building](docs/building.md) - toolchain setup and platform notes.
+[Example profile](config/bench.yaml)
 
 ## License
 
